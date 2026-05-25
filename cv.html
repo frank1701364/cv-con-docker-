@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV | Frank Niler Ambrosio Sanchez</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a1628;--navy2:#112240;--blue:#1e3a5f;--accent:#d4a843;
+  --teal:#0f9d8c;--white:#fff;--off:#f7f9fc;--muted:#8a99b0;
+  --border:#dde4f0;--text:#1a2540;--sub:#4a5a78;
+}
+body{font-family:'Source Sans 3',sans-serif;background:var(--off);color:var(--text);}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,168,67,0.2);
+  padding:0 40px;display:flex;align-items:center;
+  justify-content:space-between;height:62px;
+}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),#f0c870);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:5px;}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;
+  padding:7px 16px;border-radius:7px;font-size:0.88rem;font-weight:600;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{background:rgba(212,168,67,0.15);color:var(--accent);}
+
+/* ── CV HERO CON FOTO ── */
+.cv-hero{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,var(--blue) 100%);
+  padding:50px 40px 40px;position:relative;overflow:hidden;
+}
+.cv-hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.02) 0px,rgba(255,255,255,0.02) 1px,transparent 1px,transparent 35px);
+}
+.cv-hero-inner{
+  position:relative;z-index:1;max-width:1000px;margin:0 auto;
+  display:flex;align-items:center;gap:35px;flex-wrap:wrap;
+}
+
+/* Foto mediana antes del nombre */
+.cv-photo-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;
+}
+.cv-photo{
+  width:140px;height:140px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--teal));
+  padding:3px;box-shadow:0 0 0 6px rgba(212,168,67,0.18),0 8px 30px rgba(0,0,0,0.4);
+  cursor:pointer;transition:transform 0.3s;position:relative;
+}
+.cv-photo:hover{transform:scale(1.04);}
+.cv-photo-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--navy));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.cv-photo-inner i{font-size:4rem;color:rgba(255,255,255,0.55);}
+.cv-photo-inner img{width:100%;height:100%;object-fit:cover;display:none;border-radius:50%;}
+.cv-photo-inner.has-photo i{display:none;}
+.cv-photo-inner.has-photo img{display:block;}
+.photo-hint{
+  color:rgba(255,255,255,0.45);font-size:0.72rem;font-weight:600;
+  display:flex;align-items:center;gap:5px;cursor:pointer;
+  transition:color 0.2s;
+}
+.photo-hint:hover{color:var(--accent);}
+#photoInput{display:none;}
+/* ── fin foto ── */
+
+.cv-info{flex:1;color:white;min-width:260px;}
+.cv-tag{display:inline-block;background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.4);
+  color:var(--accent);font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:3px 14px;border-radius:20px;margin-bottom:10px;}
+.cv-name{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;line-height:1.1;margin-bottom:6px;}
+.cv-role{font-size:1rem;color:rgba(255,255,255,0.65);margin-bottom:16px;}
+.cv-contacts{display:flex;flex-wrap:wrap;gap:8px;}
+.cv-contact{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);
+  border-radius:7px;padding:6px 13px;font-size:0.8rem;color:rgba(255,255,255,0.8);}
+.cv-contact i{color:var(--accent);font-size:0.85rem;}
+
+/* MAIN LAYOUT */
+.cv-body{max-width:1000px;margin:0 auto;padding:35px 40px;display:grid;
+  grid-template-columns:260px 1fr;gap:28px;}
+
+/* SIDEBAR */
+.cv-sidebar{display:flex;flex-direction:column;gap:24px;}
+.sb-card{background:white;border-radius:12px;padding:20px;box-shadow:0 2px 12px rgba(10,22,40,0.07);}
+.sb-title{font-size:0.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.sb-title::after{content:'';flex:1;height:1px;background:rgba(212,168,67,0.3);}
+
+.bar-item{margin-bottom:11px;}
+.bar-label{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--sub);margin-bottom:4px;}
+.bar-track{background:var(--off);border-radius:6px;height:5px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--accent));}
+
+.chip-wrap{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{background:var(--off);border:1px solid var(--border);border-radius:14px;
+  padding:3px 10px;font-size:0.74rem;font-weight:600;color:var(--sub);
+  transition:all 0.2s;cursor:default;}
+.chip:hover{background:var(--accent);color:var(--navy);border-color:var(--accent);}
+
+.lang-row{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px dashed var(--border);font-size:0.85rem;color:var(--text);}
+.lang-row:last-child{border:none;}
+.lang-badge{background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.3);
+  color:var(--accent);font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:8px;}
+
+/* MAIN CONTENT */
+.cv-main{display:flex;flex-direction:column;gap:28px;}
+.cv-section{background:white;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(10,22,40,0.07);}
+.cs-head{display:flex;align-items:center;gap:11px;margin-bottom:20px;
+  padding-bottom:12px;border-bottom:2px solid var(--border);}
+.cs-icon{width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cs-icon i{color:var(--accent);font-size:1rem;}
+.cs-head h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);}
+
+/* ═══ EXPERIENCIA PROFESIONAL — TIMELINE ARREGLADO ═══ */
+.exp-timeline{display:flex;flex-direction:column;gap:0;}
+.exp-item{
+  display:grid;
+  grid-template-columns:110px 20px 1fr;
+  gap:0 12px;
+  position:relative;
+}
+.exp-item:not(:last-child) .exp-line{
+  position:absolute;
+  left:130px; /* 110px date + 12px gap + 9px (mitad del dot) */
+  top:28px;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(180deg,var(--blue) 0%,rgba(30,58,95,0.2) 100%);
+}
+.exp-date{
+  padding-top:16px;
+  text-align:right;
+  padding-right:4px;
+}
+.exp-date-txt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.67rem;font-weight:600;
+  color:var(--muted);line-height:1.5;
+}
+.exp-dot-col{
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:20px;
+}
+.exp-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);
+  border:3px solid white;
+  box-shadow:0 0 0 2px var(--blue);
+  flex-shrink:0;z-index:1;position:relative;
+}
+.exp-connector{flex:1;width:2px;background:linear-gradient(180deg,var(--blue) 0%,rgba(30,58,95,0.15) 100%);}
+.exp-item:last-child .exp-connector{display:none;}
+.exp-content{
+  padding:12px 0 24px 0;
+}
+.exp-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.exp-company{font-size:0.84rem;font-weight:600;color:var(--teal);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.exp-desc{font-size:0.84rem;color:var(--sub);line-height:1.7;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+.exp-tag{
+  background:var(--off);border:1px solid var(--border);color:var(--blue);
+  font-size:0.7rem;font-weight:600;padding:3px 9px;border-radius:8px;
+}
+/* ═══ FIN EXPERIENCIA ═══ */
+
+/* EDU */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.edu-card{background:var(--off);border-radius:10px;padding:16px;border-left:4px solid var(--accent);}
+.edu-degree{font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.edu-school{font-size:0.82rem;font-weight:600;color:var(--blue);margin-bottom:3px;}
+.edu-year{font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted);}
+
+/* CERTIFICADOS en CV — sección resumen + link */
+.cert-cta{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  border-radius:14px;padding:30px;text-align:center;color:white;
+  border:1px solid rgba(212,168,67,0.2);
+}
+.cert-cta h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:8px;}
+.cert-cta p{color:rgba(255,255,255,0.65);font-size:0.92rem;margin-bottom:20px;}
+.cert-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:22px;}
+.cert-prev{
+  background:rgba(255,255,255,0.07);border-radius:9px;
+  padding:12px 10px;text-align:center;border:1px solid rgba(255,255,255,0.1);
+  font-size:0.78rem;color:rgba(255,255,255,0.8);font-weight:600;
+}
+.cert-prev span{display:block;font-size:1.6rem;margin-bottom:5px;}
+.btn-certs{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--accent),#c8940a);
+  color:var(--navy);padding:13px 32px;border-radius:10px;
+  font-weight:700;font-size:0.95rem;text-decoration:none;
+  transition:all 0.25s;box-shadow:0 4px 18px rgba(212,168,67,0.35);
+}
+.btn-certs:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,168,67,0.5);}
+
+/* PUBLICACIONES */
+.pub-item{
+  padding:14px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.pub-item:last-child{border:none;padding-bottom:0;}
+.pub-icon{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  margin-top:2px;
+}
+.pub-icon i{color:var(--accent);font-size:0.9rem;}
+.pub-title{font-size:0.9rem;font-weight:700;color:var(--navy);margin-bottom:2px;}
+.pub-journal{font-size:0.78rem;color:var(--teal);font-weight:600;}
+.pub-year{font-size:0.72rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px;}
+
+/* RESPONSIVE */
+@media(max-width:780px){
+  .cv-body{grid-template-columns:1fr;padding:20px;}
+  .edu-grid{grid-template-columns:1fr;}
+  nav{padding:0 16px;}
+  .cv-hero{padding:35px 20px 30px;}
+  .cv-hero-inner{flex-direction:column;text-align:center;}
+  .cv-contacts{justify-content:center;}
+  .exp-date{text-align:left;font-size:0.62rem;}
+}
+@media(max-width:480px){
+  .exp-item{grid-template-columns:80px 20px 1fr;}
+  .cert-preview-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">F. Ambrosio</div>
+  <div class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+    <a href="cv.html" class="active"><i class="fas fa-file-alt"></i> CV</a>
+    <a href="certificados.html"><i class="fas fa-certificate"></i> Certificados</a>
+  </div>
+</nav>
+
+<!-- CV HERO -->
+<div class="cv-hero">
+  <div class="cv-hero-inner">
+
+    <!-- FOTO MEDIANA ANTES DEL NOMBRE -->
+    <div class="cv-photo-wrap">
+      <div class="cv-photo" id="cvPhotoBtn">
+        <div class="cv-photo-inner" id="cvPhotoContainer">
+          <i class="fas fa-user-graduate"></i>
+          <img id="cvProfilePhoto" src="#" alt="Frank Niler">
+        </div>
+      </div>
+      <label class="photo-hint" for="photoInput">
+        <i class="fas fa-camera"></i> Cambiar foto
+      </label>
+      <input type="file" id="photoInput" accept="image/*">
+    </div>
+    <!-- FIN FOTO -->
+
+    <div class="cv-info">
+      <div class="cv-tag">⚡ CURRICULUM VITAE</div>
+      <h1 class="cv-name">Frank Niler<br>Ambrosio Sanchez</h1>
+      <p class="cv-role">Ingeniero de Sistemas · Cloud Architect · DevOps · Ciberseguridad</p>
+      <div class="cv-contacts">
+        <span class="cv-contact"><i class="fas fa-map-marker-alt"></i> Huánuco, Perú</span>
+        <span class="cv-contact"><i class="fas fa-phone"></i> +51 985 773 429</span>
+        <span class="cv-contact"><i class="fas fa-envelope"></i> frank.ambrosio@unheval.edu.pe</span>
+        <span class="cv-contact"><i class="fab fa-linkedin"></i> linkedin.com/in/frankambrosio</span>
+        <span class="cv-contact"><i class="fab fa-github"></i> github.com/frankambrosio</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="cv-body">
+  <!-- SIDEBAR -->
+  <aside class="cv-sidebar">
+
+    <!-- PERFIL -->
+    <div class="sb-card">
+      <div class="sb-title"><i class="fas fa-user-circle"></i> Perfil</div>
+      <p style="font-size:0.82rem;color:var(--sub);line-height:1.7;">
+        Ingeniero de Sistemas con <strong style="color:var(--navy)">8+ años</strong> diseñando soluciones cloud y DevOps de alta disponibilidad. Experiencia en finanzas, telecomunicaciones y gobierno. Líder técnico, mentor y open-source contributor.
+      </p>
+    </div>
+
+    <!-- HABILIDADES TÉCNICAS -->
+    <div class="sb-card">
+      <div class="sb-title"><i class="fas fa-code"></i> Habilidades</div>
+      <div class="bar-item">
+        <div class="bar-label"><span>AWS / Cloud</span><span>96%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:96%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Python</span><span>92%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Kubernetes / Docker</span><span>90%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Ciberseguridad</span><span>88%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>DevOps / CI-CD</span><span>90%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Machine Learning</span><span>78%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+      </div>
+    </div>
+
+    <!-- TECNOLOGÍAS -->
+    <div class="sb-card">
+      <div class="sb-title"><i class="fas fa-tools"></i> Tecnologías</div>
+      <div class="chip-wrap">
+        <span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span>
+        <span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">Helm</span>
+        <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span>
+        <span class="chip">Kafka</span><span class="chip">RabbitMQ</span><span class="chip">Elasticsearch</span>
+        <span class="chip">React</span><span class="chip">Vue.js</span><span class="chip">Node.js</span>
+        <span class="chip">Java</span><span class="chip">Go</span><span class="chip">Bash</span>
+        <span class="chip">Jenkins</span><span class="chip">GitLab CI</span><span class="chip">ArgoCD</span>
+        <span class="chip">Grafana</span><span class="chip">Prometheus</span><span class="chip">Datadog</span>
+      </div>
+    </div>
+
+    <!-- IDIOMAS -->
+    <div class="sb-card">
+      <div class="sb-title"><i class="fas fa-language"></i> Idiomas</div>
+      <div class="lang-row"><span>Español</span><span class="lang-badge">Nativo</span></div>
+      <div class="lang-row"><span>Inglés</span><span class="lang-badge">C1 – Avanzado</span></div>
+    </div>
+
+    <!-- DATOS PERSONALES -->
+    <div class="sb-card">
+      <div class="sb-title"><i class="fas fa-id-card"></i> Datos Personales</div>
+      <div style="font-size:0.82rem;color:var(--sub);display:flex;flex-direction:column;gap:7px;">
+        <div><i class="fas fa-birthday-cake" style="color:var(--accent);width:16px;"></i> &nbsp;Lima, Perú</div>
+        <div><i class="fas fa-graduation-cap" style="color:var(--accent);width:16px;"></i> &nbsp;Ing. de Sistemas – UNHEVAL</div>
+        <div><i class="fas fa-briefcase" style="color:var(--accent);width:16px;"></i> &nbsp;8+ años de experiencia</div>
+        <div><i class="fas fa-certificate" style="color:var(--accent);width:16px;"></i> &nbsp;50 certificaciones internacionales</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="cv-main">
+
+    <!-- RESUMEN -->
+    <div class="cv-section">
+      <div class="cs-head"><div class="cs-icon"><i class="fas fa-user"></i></div><h2>Perfil Profesional</h2></div>
+      <p style="font-size:0.93rem;color:var(--sub);line-height:1.8;">
+        Ingeniero de Sistemas con más de 8 años de experiencia diseñando e implementando soluciones tecnológicas de alto impacto. Especialista en arquitectura de microservicios, plataformas cloud multi-nube (AWS, GCP, Azure), pipelines DevOps y ciberseguridad ofensiva y defensiva. He liderado equipos técnicos en el <strong style="color:var(--navy)">Banco de la Nación</strong>, <strong style="color:var(--navy)">Telefónica del Perú</strong> e <strong style="color:var(--navy)">INDRA Sistemas</strong>, construyendo infraestructuras que atienden millones de usuarios con alta disponibilidad. Comprometido con la innovación, el open source y el desarrollo tecnológico de la región Huánuco.
+      </p>
+    </div>
+
+    <!-- EXPERIENCIA PROFESIONAL -->
+    <div class="cv-section">
+      <div class="cs-head"><div class="cs-icon"><i class="fas fa-briefcase"></i></div><h2>Experiencia Profesional</h2></div>
+      <div class="exp-timeline">
+
+        <div class="exp-item">
+          <div class="exp-date"><div class="exp-date-txt">2022<br>– Actual</div></div>
+          <div class="exp-dot-col">
+            <div class="exp-dot"></div>
+            <div class="exp-connector"></div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Senior Systems Engineer / Tech Lead</div>
+            <div class="exp-company"><i class="fas fa-building"></i> Banco de la Nación del Perú · Lima (Remoto)</div>
+            <div class="exp-desc">Lideré migración a AWS y arquitectura de microservicios para plataforma de pagos digitales (2M transacciones/día). Reduje costos operativos 40%. Mentoricé equipo de 12 ingenieros en buenas prácticas DevOps y Cloud.</div>
+            <div class="exp-tags">
+              <span class="exp-tag">AWS</span><span class="exp-tag">Kubernetes</span><span class="exp-tag">Python</span><span class="exp-tag">PostgreSQL</span><span class="exp-tag">CI/CD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-date"><div class="exp-date-txt">2020<br>– 2022</div></div>
+          <div class="exp-dot-col">
+            <div class="exp-dot"></div>
+            <div class="exp-connector"></div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Cloud Solutions Architect</div>
+            <div class="exp-company"><i class="fas fa-building"></i> Telefónica del Perú · Lima</div>
+            <div class="exp-desc">Diseñé arquitectura cloud-hybrid para sistemas de facturación con 18M de clientes. Implementé Terraform IaC desde cero. Optimicé bases de datos logrando 60% de mejora en tiempos de respuesta.</div>
+            <div class="exp-tags">
+              <span class="exp-tag">GCP</span><span class="exp-tag">Terraform</span><span class="exp-tag">Oracle DB</span><span class="exp-tag">Kafka</span><span class="exp-tag">Java</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-date"><div class="exp-date-txt">2018<br>– 2020</div></div>
+          <div class="exp-dot-col">
+            <div class="exp-dot"></div>
+            <div class="exp-connector"></div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Cybersecurity Engineer</div>
+            <div class="exp-company"><i class="fas fa-building"></i> INDRA Sistemas S.A. · Lima</div>
+            <div class="exp-desc">Pentesting ofensivo (red team) en sector financiero y gobierno. Respuesta a incidentes CSIRT. Reconocimiento CERT Perú por reporte de vulnerabilidad Zero-Day crítica.</div>
+            <div class="exp-tags">
+              <span class="exp-tag">Pentesting</span><span class="exp-tag">SIEM</span><span class="exp-tag">Metasploit</span><span class="exp-tag">Python</span><span class="exp-tag">OWASP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-date"><div class="exp-date-txt">2017<br>– 2018</div></div>
+          <div class="exp-dot-col">
+            <div class="exp-dot"></div>
+            <div class="exp-connector"></div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Full Stack Developer</div>
+            <div class="exp-company"><i class="fas fa-building"></i> Startup TechHuánuco · Huánuco</div>
+            <div class="exp-desc">Plataforma SaaS para 300+ MYPES locales. Stack: Node.js + Vue.js + MongoDB. Integración Izipay y Niubiz. Reducción de TTM de 6 meses a 7 semanas.</div>
+            <div class="exp-tags">
+              <span class="exp-tag">Node.js</span><span class="exp-tag">Vue.js</span><span class="exp-tag">MongoDB</span><span class="exp-tag">Scrum</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-date"><div class="exp-date-txt">2016<br>– 2017</div></div>
+          <div class="exp-dot-col">
+            <div class="exp-dot"></div>
+            <div class="exp-connector"></div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Practicante de Infraestructura TI</div>
+            <div class="exp-company"><i class="fas fa-building"></i> Gobierno Regional Huánuco</div>
+            <div class="exp-desc">Soporte Tier 2/3, administración de servidores Linux/Windows, Zabbix para 120 equipos, Active Directory para 400 usuarios y scripting en Bash.</div>
+            <div class="exp-tags">
+              <span class="exp-tag">Linux</span><span class="exp-tag">Windows Server</span><span class="exp-tag">Zabbix</span><span class="exp-tag">Bash</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FORMACIÓN ACADÉMICA -->
+    <div class="cv-section">
+      <div class="cs-head"><div class="cs-icon"><i class="fas fa-graduation-cap"></i></div><h2>Formación Académica</h2></div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">🎓 Ing. de Sistemas</div>
+          <div class="edu-school">Universidad Nacional Hermilio Valdizán (UNHEVAL)</div>
+          <div class="edu-year">2016 – 2021 · Huánuco, Perú · Promedio 17.8/20</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">📜 Bachiller en Ing. de Sistemas</div>
+          <div class="edu-school">UNHEVAL – Huánuco, Perú</div>
+          <div class="edu-year">2021 · Promedio 17.8/20</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">🏫 Educación Secundaria</div>
+          <div class="edu-school">Gran Unidad Escolar Leoncio Prado</div>
+          <div class="edu-year">2015 · Huánuco, Perú · Mejor Promedio</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">🥇 Olimpiada de Matemáticas</div>
+          <div class="edu-school">UGEL Huánuco – 1er Puesto Regional</div>
+          <div class="edu-year">2014 · Huánuco, Perú</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICACIONES -->
+    <div class="cv-section">
+      <div class="cs-head"><div class="cs-icon"><i class="fas fa-book-open"></i></div><h2>Publicaciones Científicas</h2></div>
+      <div class="pub-item">
+        <div class="pub-icon"><i class="fas fa-file-alt"></i></div>
+        <div>
+          <div class="pub-title">Arquitectura de microservicios resilientes en entornos cloud-native: un enfoque para banca peruana</div>
+          <div class="pub-journal">Journal of Cloud Computing & Distributed Systems</div>
+          <div class="pub-year">2024 · DOI: 10.xxxx/jccds.2024.001</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-icon"><i class="fas fa-file-alt"></i></div>
+        <div>
+          <div class="pub-title">Detección de intrusiones en tiempo real con ML y SIEM: caso Gobierno Regional Huánuco</div>
+          <div class="pub-journal">IEEE Latin America Transactions</div>
+          <div class="pub-year">2023 · DOI: 10.xxxx/latam.2023.018</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-icon"><i class="fas fa-file-alt"></i></div>
+        <div>
+          <div class="pub-title">DevSecOps en organizaciones de alto riesgo: pipeline de seguridad continua</div>
+          <div class="pub-journal">Revista Peruana de Ciencias de la Computación</div>
+          <div class="pub-year">2023</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-icon"><i class="fas fa-file-alt"></i></div>
+        <div>
+          <div class="pub-title">Optimización de costos cloud mediante FinOps: métricas y estrategias para empresas latinoamericanas</div>
+          <div class="pub-journal">ACM SIGOPS Operating Systems Review</div>
+          <div class="pub-year">2022</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICACIONES — resumen + botón a página dedicada -->
+    <div class="cv-section">
+      <div class="cs-head"><div class="cs-icon"><i class="fas fa-certificate"></i></div><h2>Certificaciones Profesionales</h2></div>
+      <div class="cert-cta">
+        <h3>🏆 50 Certificaciones Internacionales</h3>
+        <p>AWS · Google Cloud · Microsoft Azure · Cisco · Oracle · IBM · Linux Foundation · EC-Council · Python Institute · Meta · y más</p>
+        <div class="cert-preview-grid">
+          <div class="cert-prev"><span>☁️</span>AWS Professional</div>
+          <div class="cert-prev"><span>🌐</span>GCP Architect</div>
+          <div class="cert-prev"><span>🏗️</span>Azure Expert</div>
+          <div class="cert-prev"><span>🌍</span>Cisco CCNP</div>
+          <div class="cert-prev"><span>💀</span>CEH v12</div>
+          <div class="cert-prev"><span>🎯</span>OSCP</div>
+          <div class="cert-prev"><span>🐳</span>CKA / CKAD</div>
+          <div class="cert-prev"><span>🧠</span>IBM AI</div>
+          <div class="cert-prev"><span>🐍</span>Python PCPP</div>
+          <div class="cert-prev"><span>🗄️</span>Oracle DBA</div>
+          <div class="cert-prev"><span>♻️</span>ScrumMaster</div>
+          <div class="cert-prev"><span>🏆</span>Hackathon BCP</div>
+        </div>
+        <a href="certificados.html" class="btn-certs"><i class="fas fa-external-link-alt"></i> Ver todos los certificados</a>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /cv-body -->
+
+<footer style="background:#0a1628;border-top:1px solid rgba(212,168,67,0.15);padding:22px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:0.8rem;color:var(--muted);">
+  <div>© 2026 <strong style="color:var(--accent)">Frank Niler Ambrosio Sanchez</strong> · Ing. Sistemas UNHEVAL</div>
+  <div><a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600;"><i class="fas fa-arrow-left"></i> Volver al inicio</a></div>
+</footer>
+
+<script>
+// Foto en cv.html — sincronizada con sessionStorage
+const photoInput = document.getElementById('photoInput');
+const cvProfilePhoto = document.getElementById('cvProfilePhoto');
+const cvPhotoContainer = document.getElementById('cvPhotoContainer');
+
+const saved = sessionStorage.getItem('profilePhoto');
+if(saved){ cvProfilePhoto.src = saved; cvPhotoContainer.classList.add('has-photo'); }
+
+document.querySelector('.photo-hint').addEventListener('click', ()=> photoInput.click());
+document.getElementById('cvPhotoBtn').addEventListener('click', ()=> photoInput.click());
+
+photoInput.addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file||!file.type.match('image.*')) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    cvProfilePhoto.src = ev.target.result;
+    cvPhotoContainer.classList.add('has-photo');
+    sessionStorage.setItem('profilePhoto', ev.target.result);
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>
