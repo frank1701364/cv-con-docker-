@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frank Niler Ambrosio Sanchez | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a1628;--blue:#1e3a5f;--accent:#d4a843;--teal:#0f9d8c;
+  --white:#fff;--off:#f7f9fc;--muted:#8a99b0;--border:#dde4f0;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,22,40,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,168,67,0.2);
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:65px;
+}
+.nav-brand{
+  font-family:'Playfair Display',serif;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--accent),#f0c870);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-weight:900;
+}
+.nav-links{display:flex;gap:8px;}
+.nav-links a{
+  color:rgba(255,255,255,0.75);text-decoration:none;
+  padding:8px 18px;border-radius:8px;font-size:0.9rem;font-weight:600;
+  transition:all 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{background:rgba(212,168,67,0.15);color:var(--accent);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--navy) 0%,#112240 50%,#0d1f3c 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:90px 20px 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 20% 50%,rgba(212,168,67,0.06) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(15,157,140,0.06) 0%,transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.hero-content{position:relative;z-index:1;max-width:800px;}
+
+/* ── FOTO DE PERFIL en hero ── */
+.hero-photo-wrap{
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:28px;
+}
+.hero-photo{
+  width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--teal));
+  padding:3px;box-shadow:0 0 0 6px rgba(212,168,67,0.15),0 8px 32px rgba(0,0,0,0.4);
+  cursor:pointer;position:relative;transition:transform 0.3s;
+}
+.hero-photo:hover{transform:scale(1.05);}
+.hero-photo-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--navy));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-photo-inner i{font-size:3.5rem;color:rgba(255,255,255,0.55);transition:opacity 0.3s;}
+.hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:none;border-radius:50%;}
+.hero-photo-inner.has-photo i{display:none;}
+.hero-photo-inner.has-photo img{display:block;}
+.hero-photo-tooltip{
+  position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);
+  background:rgba(10,22,40,0.9);color:var(--accent);
+  font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:8px;
+  white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity 0.2s;
+}
+.hero-photo:hover .hero-photo-tooltip{opacity:1;}
+#heroPhotoInput{display:none;}
+/* ── fin foto hero ── */
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.35);
+  color:var(--accent);padding:7px 20px;border-radius:30px;
+  font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,5.5vw,4rem);
+  font-weight:900;line-height:1.08;
+  margin-bottom:10px;
+}
+.hero-name span{
+  background:linear-gradient(135deg,var(--accent) 0%,#f0c870 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-role{
+  font-size:1.15rem;color:rgba(255,255,255,0.65);
+  margin-bottom:28px;font-weight:300;
+}
+.hero-role strong{color:var(--teal);font-weight:700;}
+
+.hero-stats{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:30px;
+  margin:30px 0;
+}
+.stat-box{text-align:center;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),#f0c870);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),#c8940a);
+  color:var(--navy);padding:14px 35px;border-radius:10px;
+  font-weight:700;font-size:1rem;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.25s;box-shadow:0 4px 20px rgba(212,168,67,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,168,67,0.5);}
+.btn-secondary{
+  background:transparent;border:2px solid rgba(255,255,255,0.25);
+  color:white;padding:14px 35px;border-radius:10px;
+  font-weight:600;font-size:1rem;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ABOUT */
+.section{padding:80px 40px;max-width:1000px;margin:0 auto;}
+.section-tag{
+  display:inline-block;
+  background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.3);
+  color:var(--accent);font-size:0.75rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:5px 16px;border-radius:20px;margin-bottom:18px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;margin-bottom:20px;
+}
+.section-title span{color:var(--accent);}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:25px;}
+.skill-chip{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;padding:12px 10px;text-align:center;
+  font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.8);
+  transition:all 0.2s;cursor:default;
+}
+.skill-chip:hover{background:rgba(212,168,67,0.15);border-color:rgba(212,168,67,0.4);color:var(--accent);}
+.skill-chip i{display:block;font-size:1.5rem;margin-bottom:6px;color:var(--accent);}
+
+/* CONTACT */
+.contact-section{
+  background:linear-gradient(135deg,#112240,#0a1628);
+  padding:70px 40px;text-align:center;
+}
+.social-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;}
+.social-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:10px;font-weight:700;
+  font-size:0.88rem;text-decoration:none;transition:all 0.25s;
+  border:1px solid transparent;
+}
+.social-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.3);}
+.sl{background:#0a66c2;color:#fff;}
+.sg{background:#161b22;color:#fff;border-color:rgba(255,255,255,0.15);}
+.st{background:#000;color:#fff;}
+.sy{background:#ff0000;color:#fff;}
+.si{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;}
+.sf{background:#1877f2;color:#fff;}
+.sw{background:#25d366;color:#fff;}
+.se{background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);}
+
+footer{
+  background:rgba(5,10,20,0.95);
+  border-top:1px solid rgba(212,168,67,0.15);
+  padding:25px 40px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:0.82rem;color:var(--muted);
+}
+footer strong{color:var(--accent);}
+
+.hamburger{display:none;background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;}
+@media(max-width:700px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#0a1628;flex-direction:column;padding:15px;gap:5px;border-bottom:1px solid rgba(212,168,67,0.2);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:block;}
+  .section{padding:60px 20px;}
+  .contact-section{padding:50px 20px;}
+  footer{flex-direction:column;text-align:center;}
+  .hero-photo{width:100px;height:100px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-brand">F. Ambrosio</div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a>
+    <a href="cv.html"><i class="fas fa-file-alt"></i> CV</a>
+    <a href="certificados.html"><i class="fas fa-certificate"></i> Certificados</a>
+    <a href="#sobre-mi"><i class="fas fa-user"></i> Sobre mí</a>
+    <a href="#habilidades"><i class="fas fa-code"></i> Habilidades</a>
+    <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
+  </div>
+  <button class="hamburger" id="menuBtn"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+
+    <!-- FOTO ANTES DEL NOMBRE -->
+    <div class="hero-photo-wrap">
+      <div class="hero-photo" id="heroPhotoBtn">
+        <div class="hero-photo-inner" id="heroPhotoContainer">
+          <i class="fas fa-user"></i>
+          <img id="heroProfilePhoto" src="#" alt="Frank Niler Ambrosio Sanchez">
+        </div>
+        <span class="hero-photo-tooltip"><i class="fas fa-camera"></i> Subir foto</span>
+      </div>
+    </div>
+    <input type="file" id="heroPhotoInput" accept="image/*">
+    <!-- FIN FOTO -->
+
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Senior Systems Engineer · Huánuco, Perú</div>
+    <h1 class="hero-name">Frank Niler<br><span>Ambrosio Sanchez</span></h1>
+    <p class="hero-role">Ingeniero de Sistemas · <strong>Cloud Architect</strong> · DevOps · Ciberseguridad</p>
+
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">8+</div><div class="stat-label">Años Exp.</div></div>
+      <div class="stat-box"><div class="stat-num">50</div><div class="stat-label">Certificados</div></div>
+      <div class="stat-box"><div class="stat-num">47</div><div class="stat-label">Proyectos</div></div>
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Publicaciones</div></div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="cv.html" class="btn-primary"><i class="fas fa-file-alt"></i> Ver mi CV completo</a>
+      <a href="certificados.html" class="btn-secondary"><i class="fas fa-certificate"></i> Mis Certificados</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<div style="background:linear-gradient(180deg,var(--navy) 0%,#0d1b30 100%);">
+<div class="section" id="sobre-mi">
+  <div class="section-tag"><i class="fas fa-user"></i> Sobre mí</div>
+  <h2 class="section-title">Hola, soy <span>Frank</span></h2>
+  <p style="font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:680px;line-height:1.8;">
+    Soy Ingeniero de Sistemas egresado de la <strong style="color:var(--accent)">Universidad Nacional Hermilio Valdizán (UNHEVAL)</strong> con más de 8 años diseñando soluciones tecnológicas de alto impacto para empresas líderes en Perú y Latinoamérica. Especialista en arquitectura de microservicios, cloud computing (AWS, GCP, Azure), DevOps y ciberseguridad.
+  </p>
+  <p style="font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:680px;line-height:1.8;margin-top:15px;">
+    He trabajado con el <strong style="color:var(--teal)">Banco de la Nación</strong>, <strong style="color:var(--teal)">Telefónica del Perú</strong> e <strong style="color:var(--teal)">INDRA Sistemas</strong>, liderando equipos técnicos y construyendo infraestructuras que atienden millones de usuarios. Cuento con <strong style="color:var(--accent)">50 certificaciones</strong> de AWS, Google, Cisco, Microsoft, Oracle, IBM y más.
+  </p>
+  <a href="cv.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:25px;color:var(--accent);font-weight:700;text-decoration:none;font-size:1rem;">
+    Ver CV completo <i class="fas fa-arrow-right"></i>
+  </a>
+</div>
+</div>
+
+<!-- HABILIDADES -->
+<div style="background:#0d1b30;">
+<div class="section" id="habilidades">
+  <div class="section-tag"><i class="fas fa-code"></i> Stack Tecnológico</div>
+  <h2 class="section-title">Mis <span>Habilidades</span></h2>
+  <div class="skills-grid">
+    <div class="skill-chip"><i class="fab fa-python"></i>Python</div>
+    <div class="skill-chip"><i class="fab fa-node-js"></i>Node.js</div>
+    <div class="skill-chip"><i class="fab fa-java"></i>Java</div>
+    <div class="skill-chip"><i class="fab fa-react"></i>React</div>
+    <div class="skill-chip"><i class="fab fa-vuejs"></i>Vue.js</div>
+    <div class="skill-chip"><i class="fab fa-docker"></i>Docker</div>
+    <div class="skill-chip"><i class="fas fa-dharmachakra"></i>Kubernetes</div>
+    <div class="skill-chip"><i class="fab fa-aws"></i>AWS</div>
+    <div class="skill-chip"><i class="fab fa-google"></i>GCP</div>
+    <div class="skill-chip"><i class="fab fa-microsoft"></i>Azure</div>
+    <div class="skill-chip"><i class="fab fa-linux"></i>Linux</div>
+    <div class="skill-chip"><i class="fas fa-shield-alt"></i>Ciberseguridad</div>
+    <div class="skill-chip"><i class="fas fa-database"></i>PostgreSQL</div>
+    <div class="skill-chip"><i class="fas fa-leaf"></i>MongoDB</div>
+    <div class="skill-chip"><i class="fas fa-stream"></i>Kafka</div>
+    <div class="skill-chip"><i class="fas fa-code-branch"></i>Git / CI-CD</div>
+    <div class="skill-chip"><i class="fas fa-robot"></i>Machine Learning</div>
+    <div class="skill-chip"><i class="fas fa-network-wired"></i>Redes CCNP</div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACTO -->
+<div class="contact-section" id="contacto">
+  <div class="section-tag"><i class="fas fa-envelope"></i> Contacto</div>
+  <h2 class="section-title" style="color:white;">¿Hablamos? Encuéntrame en <span style="color:var(--accent)">redes</span></h2>
+  <p style="color:var(--muted);margin-bottom:10px;">frank.ambrosio@unheval.edu.pe &nbsp;·&nbsp; +51 985 773 429 &nbsp;·&nbsp; Huánuco, Perú</p>
+  <div class="social-row">
+    <a href="https://linkedin.com/in/frankambrosio" class="social-btn sl" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/frankambrosio" class="social-btn sg" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://twitter.com/frankambrosio" class="social-btn st" target="_blank"><i class="fab fa-x-twitter"></i> Twitter/X</a>
+    <a href="https://youtube.com/@frankambrosio" class="social-btn sy" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://instagram.com/frankambrosio" class="social-btn si" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="https://facebook.com/frankambrosio" class="social-btn sf" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+    <a href="https://wa.me/51985773429" class="social-btn sw" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="mailto:frank.ambrosio@unheval.edu.pe" class="social-btn se"><i class="fas fa-envelope"></i> Email</a>
+  </div>
+</div>
+
+<footer>
+  <div>© 2026 <strong>Frank Niler Ambrosio Sanchez</strong> · Ing. de Sistemas UNHEVAL</div>
+  <div>Diseñado con <strong>❤</strong> desde Huánuco, Perú</div>
+</footer>
+
+<script>
+// Hamburger
+document.getElementById('menuBtn').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Foto hero — persiste en sessionStorage
+const heroBtn = document.getElementById('heroPhotoBtn');
+const heroInput = document.getElementById('heroPhotoInput');
+const heroContainer = document.getElementById('heroPhotoContainer');
+const heroImg = document.getElementById('heroProfilePhoto');
+
+// cargar foto guardada
+const savedPhoto = sessionStorage.getItem('profilePhoto');
+if(savedPhoto){
+  heroImg.src = savedPhoto;
+  heroContainer.classList.add('has-photo');
+}
+
+heroBtn.addEventListener('click', e=>{ heroInput.click(); });
+heroInput.addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file||!file.type.match('image.*')) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    heroImg.src = ev.target.result;
+    heroContainer.classList.add('has-photo');
+    sessionStorage.setItem('profilePhoto', ev.target.result);
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>
